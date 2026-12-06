@@ -170,6 +170,6 @@ def encodeEEGAnswer(window_pred, window_size):
         answer+=","+start+","+end
     return answer
 
-edfFile = sys.argv[1]
-result = filePredict (edfFile)
-print(result)
+#edfFile = sys.argv[1]
+#result = filePredict (edfFile)
+#print(result)

@@ -25,14 +25,14 @@ export class EEG_manager {
    */
   public static async loadEDF_file(filename, startSeconds, stopSeconds) {
     // Caso inviable
-    if (startSeconds >= stopSeconds) {throw new Error("El tiempo de finalización es menor que el tiempo de inicio")}
+    if (startSeconds >= stopSeconds) { throw new Error("El tiempo de finalización es menor que el tiempo de inicio") }
 
     // Importación de la depencia de manera dinámica
     const dynamicImport = new Function('specifier', 'return import(specifier)');
     const { openEdf, readWindow, toPhysical } = await dynamicImport('edfcore');
     const { fileSource } = await dynamicImport('edfcore/node');
 
-    const edfPath = path.join(__dirname, `temp/${filename.slice(0,-4)}/${filename}`);
+    const edfPath = path.join(__dirname, `temp/${filename.slice(0, -4)}/${filename}`);
     const source = await fileSource(edfPath);
 
     try {
@@ -40,10 +40,6 @@ export class EEG_manager {
       const { header } = recording;
 
       const fileDate = header.startTime?.headerDate;
-
-      //console.log(`=== CABECERA EXTRAIDA: ${filename}.edf ===`);
-      //console.dir(header, {depth: null, colors: true})
-
       const selectedSignals = header.signals.filter((signal: any) => signal.label !== 'EDF Annotations');
 
       const signalsInfo = header.signals.map((signal: any, index: number) => ({
@@ -61,7 +57,7 @@ export class EEG_manager {
 
       const chunk = chunks[0];
       const chartData: Record<string, number[]> = {};
-      
+
       if (chunk !== undefined) {
         selectedSignals.forEach((signal: any, index: number) => {
           const microvolts = toPhysical(signal, chunk.signals[index]!.digital);
@@ -73,38 +69,35 @@ export class EEG_manager {
           signalsInfo,
         };
       }
-      
+
     } finally {
       await source.close?.();
     }
   }
-  
-
-
 
   /**
    * Trae del servidor FTP el archivo [filename] de la carpeta system_folder
    * @param filename, nombre del archivo a traer sin la extensión (.zip)
    */
-  public static async downloadEEG_fromFTP(filename, filepath){
+  public static async downloadEEG_fromFTP(filename, filepath) {
     const connection = unique();
     await ftpUtility.connect(connection)
-    const folderTemporalName = filename.slice(0,-4);
+    const folderTemporalName = filename.slice(0, -4);
     const localFolderDestination = `${EEG_manager.TEMPORAL_FILES_PATH}/${folderTemporalName}`;
 
     if (!fs.existsSync(localFolderDestination)) {
-        fs.mkdirSync(localFolderDestination, { recursive: true });
+      fs.mkdirSync(localFolderDestination, { recursive: true });
     }
 
     const localFileDestination = `${localFolderDestination}/${filename}`;
-    await ftpUtility.downloadTo(connection, localFileDestination,`${filepath}${filename}`);
+    await ftpUtility.downloadTo(connection, localFileDestination, `${filepath}${filename}`);
   }
 
   /**
    * Función para eliminar la carpeta temporal y su contenido.
    * @param filename 
    */
-  public static async clean_temporal_files(filename){
-    await fs.promises.rm(`${EEG_manager.TEMPORAL_FILES_PATH}/${filename.slice(0,-4)}`, { recursive: true, force: true });
+  public static async clean_temporal_files(filename) {
+    await fs.promises.rm(`${EEG_manager.TEMPORAL_FILES_PATH}/${filename.slice(0, -4)}`, { recursive: true, force: true });
   }
 }

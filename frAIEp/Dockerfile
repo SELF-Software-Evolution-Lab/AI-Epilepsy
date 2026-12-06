@@ -2,15 +2,16 @@ FROM node:18-alpine
 LABEL authors="zadiaz"
 
 WORKDIR /root
-COPY ./package.json /root/package.json
-COPY public /root/public
-COPY src /root/src
-COPY .eslintrc.cjs /code/.eslintrc.cjs
-COPY index.html /root/index.html
-COPY vite.config.js /root/vite.config.js
 
-RUN npm install
+COPY package.json package-lock.json ./
+RUN npm ci
+
+COPY public ./public
+COPY src ./src
+COPY .eslintrc.cjs ./
+COPY index.html ./
+COPY vite.config.js ./
 
 EXPOSE 5173
 
-CMD ["npm", "run" , "dev"]
+CMD ["npm", "run", "dev"]

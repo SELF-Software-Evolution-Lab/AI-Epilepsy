@@ -1,9 +1,9 @@
-# Proyecto-Epilepsia
+# AI-Epilepsy
 
 ## Team
-This project is the result of a joint effort between professors (Jorge Duitama, Kelly Garcés) and students of the Department of Systems and Computing Engineering (Uniandes), and physicians of the Hospital de la Misercordia (Bogotá, CO).
+This project is the result of a joint effort between professors (Jorge Duitama, Kelly Garcés) and students of the Department of Systems and Computing Engineering (Uniandes), and physicians of the Hospital de la Misercordia (Bogotá, Colombia).
 
-## Installation from scratch
+## 1 - Installation from scratch
 Make sure to install locally in your machine:
 - Git
 - Docker Compose / Docker engine
@@ -12,35 +12,58 @@ Make sure to install locally in your machine:
 If you are not sure what these are, look them up in the internet and follow the latest installation guide available.
 
 Once all of these are installed follow the next steps, in order, in your terminal:
-```
+
+```bash
 git clone https://github.com/SELF-Software-Evolution-Lab/AI-Epilepsy.git
 cd AI-Epilepsy/bkAIEp/
 cp .env.template .env
 cd ..
 sudo docker compose up --build
 ``` 
+
 The first Docker compose should take some time, but after that it's time to create the initial fake data. 
-To do this, open up a new terminal in the app folder and execute:
-```
+To do this, open up a new terminal tab in the project directory and execute:
+
+```bash
 cd bkAIEp
 npm i
 npm run cli -- --seeder -d
 npm run ftp
 ``` 
-Note that once this is done, the app permisions and fake data are loaded up to try out the app. 
+
+Note that once this is done, the app permisions and fake data are loaded up and ready to try out the app!
 
 
 ### Access the AI-Epilepsy service
-Access the app via de Network IP printed in console from the frontend container.
+Access the app via de **Network** IP printed in console from the frontend container.
 
 ### Turning off all services
 Two options are available: (1) use the reliable Cntrl + C in the terminal running the containers or use `sudo docker-compose down`
 
-## For developers
-If you are going to develop in VSCode, it is strongly recommended to use a different window for each container (bkAIEp, frontAIEp, mlAIEp) so that the automatic version of TypeScript is used. Hot reload has been implemented for the front-end and back-end for a faster developer cycle.
+## 2 - For developers
+If you are going to develop in VSCode, it is strongly recommended to use a different window for each container (bkAIEp, frontAIEp, mlAIEp) so that the automatic version of TypeScript is used. 
 
+## Hot reload usage
+Hot reload has been implemented for the frontend and backend for a faster develop cycle.
 
-## Optional configuration
+Each time you are ready to commit and push to the repository, please make sure that all your changes are reproducible and do not break the code in the containers (especially because of dependencies). To do this, execute:
+
+> [!IMPORTANT]
+> Only commit and push your changes after running the commands below and verifying that everything works
+
+```bash
+sudo docker compose build --no-cache
+sudo docker compose up
+```
+
+## Adding dependencies
+Install new packages with exact versions to prevent breaking changes from unexpected updates:
+
+```bash
+npm install --save-exact package_name
+``` 
+
+## 3 - Optional configuration
 
 The Docker Compose template will run the project using default local-oriented values. If the user needs to modify some of these values, they will have to create a `.env` file between Step 2 and Step 3.
 
